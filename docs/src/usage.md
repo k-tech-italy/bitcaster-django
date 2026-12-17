@@ -207,8 +207,9 @@ unregistering a user unknown to Bitcaster is not an error.
 
 Known limitations:
 
-* bulk operations (`QuerySet.update()`/`QuerySet.delete()`) do not emit
-  per-instance signals, so they are not synced;
+* bulk operations such as `QuerySet.update()` and `bulk_create()` do not emit
+  per-instance signals, so they are not synced (`QuerySet.delete()` does, and
+  is synced);
 * the sdk only uses names and email when *creating* the Bitcaster user:
   renaming a user or changing its email does not propagate to an already
   existing Bitcaster user;
@@ -255,6 +256,8 @@ Configuration resolution order:
 
 The sdk client is reinitialized automatically whenever a `BITCASTER_*`
 constance key is updated (`config_updated` signal), so the endpoint can be
-changed from the admin without restarting the application. At startup the
+changed from the admin. The signal only reaches the process that saved the
+value: when running several worker processes, restart them after changing `BAE`
+or `CLIENT`. The other keys are read on every call. At startup the
 client is initialized from the static settings; any value stored in constance
 is picked up on the first request.

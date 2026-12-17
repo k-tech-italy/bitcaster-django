@@ -8,6 +8,24 @@ edit_uri = "blob/develop/docs/src/"
 docs_dir = "docs/src"
 site_dir = "./~build/docs"
 dev_addr = "127.0.0.1:8001"
+nav = [
+  "index.md",
+  { "Features" = [
+    "features/index.md",
+    "features/client-setup.md",
+    "features/event-triggering.md",
+    "features/user-synchronisation.md",
+    "features/group-targeting.md",
+    "features/user-management.md",
+    "features/advanced-clients.md",
+    "features/runtime-configuration.md",
+    "features/system-checks.md",
+  ] },
+  "usage.md",
+  "command.md",
+  "demo.md",
+  "contributing.md",
+]
 
 [project.theme]
 # "classic" keeps the Material for MkDocs look, "modern" is the zensical default
