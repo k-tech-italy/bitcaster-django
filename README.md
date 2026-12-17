@@ -25,9 +25,10 @@ Bitcaster-django is a Django app for seamless integration with [Bitcaster](https
 * **Advanced clients** — optional drop-in sdk client subclasses (sync and
   async) with Django-aware helpers to trigger events only for given
   usernames or Django groups.
-* **Runtime configuration** — with the optional `constance` extra, any
-  `BITCASTER` setting can be changed at runtime through django-constance; the
-  sdk client is reinitialized automatically on changes.
+* **Runtime configuration** — with the optional `constance` extra, the
+  `BITCASTER` settings can be changed at runtime through django-constance
+  (except `DEBUG` and any other option forwarded to the sdk client); the sdk
+  client is reinitialized automatically on changes.
 * **System checks** — the configuration is validated via Django's system check
   framework (`python manage.py check`).
 

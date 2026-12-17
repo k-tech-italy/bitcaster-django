@@ -8,6 +8,8 @@ notification system: it lets you trigger remote Bitcaster events from local,
 database-configured event names and manage Bitcaster users from your Django
 application.
 
+See [Features](features.md) for an overview of what it can do.
+
 
 ## Dependencies
 

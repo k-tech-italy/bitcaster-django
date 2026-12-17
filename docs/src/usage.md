@@ -143,16 +143,22 @@ async one.
 
 ### Using the sdk directly
 
-The `bitcaster_sdk` client is initialized automatically when Django starts, so
-the [bitcaster-sdk](https://github.com/bitcaster-io/bitcaster-sdk) API can also
-be used directly anywhere in your code — no `bitcaster_sdk.init()` call needed:
+The `bitcaster_sdk` client is initialized automatically when Django starts — no
+`bitcaster_sdk.init()` call needed. To use the
+[bitcaster-sdk](https://github.com/bitcaster-io/bitcaster-sdk) API directly, get
+the client from the `sdk` property of the facade, which works from any thread:
 
 ```python
-import bitcaster_sdk
+from bitcaster_django.client import Client
 
-bitcaster_sdk.ping()
-bitcaster_sdk.list_users()
+sdk = Client().sdk
+sdk.ping()
+sdk.list_users()
 ```
+
+Avoid the module-level functions (e.g. `bitcaster_sdk.ping()`): they read the
+client from a `ContextVar`, which is not propagated to threads started after
+the initialization, such as the per-request threads of the development server.
 
 ### User synchronisation
 
@@ -233,6 +239,9 @@ CONSTANCE_CONFIG = {
     "BITCASTER_BAE": ("", "Bitcaster Application Endpoint"),
 }
 ```
+
+`DEBUG` and any other option forwarded to the sdk client are read only from the
+`BITCASTER` settings dictionary: they cannot be managed through constance.
 
 Configuration resolution order:
 
