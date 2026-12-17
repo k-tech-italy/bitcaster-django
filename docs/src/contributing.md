@@ -79,6 +79,22 @@ ruff check --fix
 ruff format
 ```
 
+### Building the documentation
+
+The documentation is built with [Zensical](https://zensical.org/), configured
+in `zensical.toml`. It requires Python 3.11 or later: with Python 3.10,
+`uv sync` skips it.
+
+Preview the site at <http://127.0.0.1:8001/>, reloading on changes:
+```bash
+uv run zensical serve
+```
+
+Build it in strict mode, as the CI does, to catch broken links:
+```bash
+uv run zensical build --clean --strict
+```
+
 ## Release
 
 Releases are driven by git tags: the package version is derived from the tag

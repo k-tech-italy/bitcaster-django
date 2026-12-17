@@ -1,0 +1,40 @@
+[project]
+site_name = "bitcaster-django"
+site_url = "https://k-tech-italy.github.io/bitcaster-django/"
+site_author = "KTech"
+copyright = "Copyright &copy; 2025 KTech"
+repo_url = "https://github.com/k-tech-italy/bitcaster-django"
+edit_uri = "blob/develop/docs/src/"
+docs_dir = "docs/src"
+site_dir = "./~build/docs"
+dev_addr = "127.0.0.1:8001"
+
+[project.theme]
+# "classic" keeps the Material for MkDocs look, "modern" is the zensical default
+variant = "classic"
+custom_dir = "docs/_theme/overrides"
+favicon = "img/favicon.ico"
+logo = "img/logo.png"
+features = [
+  "content.code.copy",
+  "navigation.indexes",
+  "navigation.instant",
+  "navigation.instant.prefetch",
+  "navigation.instant.progress",
+]
+
+# Palette toggle for light mode
+[[project.theme.palette]]
+media = "(prefers-color-scheme: light)"
+scheme = "default"
+primary = "light blue"
+toggle.icon = "material/weather-sunny"
+toggle.name = "Switch to dark mode"
+
+# Palette toggle for dark mode
+[[project.theme.palette]]
+media = "(prefers-color-scheme: dark)"
+scheme = "slate"
+primary = "light blue"
+toggle.icon = "material/weather-night"
+toggle.name = "Switch to light mode"

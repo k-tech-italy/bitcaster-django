@@ -36,8 +36,6 @@ optional-dependencies.constance = [
 [dependency-groups]
 dev = [
   "django-constance>=4",
-  "mkdocs>=1.6.1",
-  "mkdocs-material>=9.5.36",
   "mypy>=1.11.2",
   "pdbpp>=0.10.3",
   "pre-commit",
@@ -46,6 +44,10 @@ dev = [
   "pytest-django>=4.9",
   "tox>=4.25",
   "types-setuptools",
+]
+docs = [
+  # zensical requires Python 3.11+, while the package still supports 3.10
+  "zensical>=0.1.6; python_version>='3.11'",
 ]
 
 [tool.hatch.version]
@@ -66,5 +68,5 @@ ignore-vcs = true
 packages = [ "src/bitcaster_django" ]
 
 [tool.uv]
-default-groups = [ "dev" ]
+default-groups = [ "dev", "docs" ]
 package = true
